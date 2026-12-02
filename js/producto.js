@@ -11,7 +11,7 @@ class Producto {
     static normalizarRutaImagen(ruta) {
         const limpia = (ruta || "").trim();
         if (!limpia) return "img/sin-imagen.png";
-        if (limpia.startsWith("img/") || limpia.startsWith("./img/")) {
+        if (limpia.startsWith("img/") || limpia.startsWith("./img/") || limpia.startsWith("http://") || limpia.startsWith("https://")) {
             return limpia;
         }
         return `img/${limpia}`;
